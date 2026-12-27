@@ -1,0 +1,22 @@
+services:
+  mongodb:
+    image: mongo:latest
+    container_name: mongodb
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: strongpassword123
+    ports:
+      - "27017:27017"          # ← add this line
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - shared_network
+
+volumes:
+  mongodb_data:
+
+networks:
+  shared_network:
+    name: shared_network
+    driver: bridge
